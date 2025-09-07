@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - AI Mock Interview Coach</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a365d;
+            --primary-dark: #153e75;
+            --primary-light: #2b77b7;
+            --accent-color: #3182ce;
+            --secondary-color: #718096;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --error-color: #e53e3e;
+            --background-color: #f7fafc;
+            --background-secondary: #edf2f7;
+            --surface-color: #ffffff;
+            --surface-elevated: #ffffff;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --text-tertiary: #718096;
+            --text-muted: #a0aec0;
+            --border-color: #e2e8f0;
+            --border-light: #f1f5f9;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, var(--background-color) 0%, var(--background-secondary) 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .top-bar {
+            background: var(--surface-color);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .top-bar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .logo:hover {
+            color: var(--primary-color);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .main-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 2rem 0;
+        }
+
+        .main-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .main-header p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .nav {
+            background: var(--surface-color);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.875rem 1.5rem;
+            border-radius: var(--radius-lg);
+            transition: all 0.2s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link:hover {
+            background: var(--background-secondary);
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .nav-link.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-link.active:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-2px);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .settings-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .settings-section {
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .settings-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .range-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .range-group input[type="range"] {
+            flex: 1;
+        }
+
+        .range-value {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 4px;
+            min-width: 60px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            box-shadow: var(--shadow-md);
+            letter-spacing: -0.01em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn:disabled::before {
+            display: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary-color), #5a6c7d);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-color), #68d391);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .help-text {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            padding: 8px 16px;
+            border: 2px solid #667eea;
+            background: transparent;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .preset-btn:hover,
+        .preset-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .advanced-toggle {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .advanced-toggle button {
+            background: none;
+            border: none;
+            color: #667eea;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .advanced-settings {
+            display: none;
+            border-top: 1px solid #e1e5e9;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .advanced-settings.show {
+            display: block;
+        }
+
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .question-type-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #e9ecef;
+        }
+
+        .question-type-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .question-type-name {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .percentage-display {
+            background: #667eea;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: auto;
+        }
+
+        .category-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .category-pill {
+            background: #e9ecef;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #495057;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-pill.selected {
+            background: #667eea;
+            color: white;
+        }
+
+        .question-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <a href="/" class="logo">
+                <div class="logo-icon">⚙️</div>
+                <span>Interview Coach Settings</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-header">
+            <h1>Interview Settings</h1>
+            <p>Customize your interview experience</p>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-links">
+                <a href="/" class="nav-link">
+                    <span>🏠</span>
+                    <span>Home</span>
+                </a>
+                <a href="/settings" class="nav-link active">
+                    <span>⚙️</span>
+                    <span>Settings</span>
+                </a>
+                <a href="/history" class="nav-link">
+                    <span>📊</span>
+                    <span>History</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="card">
+            <form id="settings-form">
+                <div class="settings-grid">
+                    <!-- Interview Type Settings -->
+                    <div class="settings-section">
+                        <h3>🎯 Interview Type & Focus</h3>
+                        
+                        <div class="form-group">
+                            <label>Interview Type</label>
+                            <div class="preset-buttons">
+                                <button type="button" class="preset-btn active" data-type="technical">Technical</button>
+                                <button type="button" class="preset-btn" data-type="behavioral">Behavioral</button>
+                                <button type="button" class="preset-btn" data-type="system-design">System Design</button>
+                                <button type="button" class="preset-btn" data-type="mixed">Mixed</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="position-type">Position Type</label>
+                            <select id="position-type">
+                                <option value="software-engineer">Software Engineer</option>
+                                <option value="frontend-developer">Frontend Developer</option>
+                                <option value="backend-developer">Backend Developer</option>
+                                <option value="fullstack-developer">Full Stack Developer</option>
+                                <option value="data-scientist">Data Scientist</option>
+                                <option value="devops-engineer">DevOps Engineer</option>
+                                <option value="product-manager">Product Manager</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="technology-focus">Technology Focus</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="tech-python" value="python" checked>
+                                    <label for="tech-python">Python</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="tech-javascript" value="javascript">
+                                    <label for="tech-javascript">JavaScript</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="tech-java" value="java">
+                                    <label for="tech-java">Java</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="tech-cpp" value="cpp">
+                                    <label for="tech-cpp">C++</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="tech-react" value="react">
+                                    <label for="tech-react">React</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="tech-nodejs" value="nodejs">
+                                    <label for="tech-nodejs">Node.js</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="tech-databases" value="databases">
+                                    <label for="tech-databases">Databases</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="tech-cloud" value="cloud">
+                                    <label for="tech-cloud">Cloud (AWS/Azure/GCP)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Difficulty & Duration -->
+                    <div class="settings-section">
+                        <h3>📊 Difficulty & Duration</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="experience-level">Experience Level</label>
+                                <select id="experience-level">
+                                    <option value="entry">Entry Level (0-2 years)</option>
+                                    <option value="mid" selected>Mid Level (3-5 years)</option>
+                                    <option value="senior">Senior (6-10 years)</option>
+                                    <option value="principal">Principal/Staff (10+ years)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="difficulty-level">Question Difficulty</label>
+                                <select id="difficulty-level">
+                                    <option value="easy">Easy</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="hard">Hard</option>
+                                    <option value="adaptive">Adaptive (starts medium)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="duration">Interview Duration (minutes)</label>
+                            <div class="range-group">
+                                <input type="range" id="duration" min="15" max="120" value="45" step="15">
+                                <div class="range-value" id="duration-value">45</div>
+                            </div>
+                            <div class="help-text">Recommended: 45-60 minutes for technical interviews</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="questions-per-topic">Questions per Topic</label>
+                            <div class="range-group">
+                                <input type="range" id="questions-per-topic" min="1" max="5" value="2">
+                                <div class="range-value" id="questions-per-topic-value">2</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Model Settings -->
+                    <div class="settings-section">
+                        <h3>🤖 AI Model Configuration</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ai-model">AI Model</label>
+                                <select id="ai-model">
+                                    <option value="gpt-4o-mini" selected>GPT-4o Mini (Fast, Cost-effective)</option>
+                                    <option value="gpt-4o">GPT-4o (Balanced)</option>
+                                    <option value="gpt-4">GPT-4 (Most Capable)</option>
+                                    <option value="claude-3-haiku">Claude 3 Haiku (Fast)</option>
+                                    <option value="claude-3-sonnet">Claude 3 Sonnet (Balanced)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="interviewer-style">Interviewer Style</label>
+                                <select id="interviewer-style">
+                                    <option value="friendly" selected>Friendly & Encouraging</option>
+                                    <option value="neutral">Professional & Neutral</option>
+                                    <option value="challenging">Challenging & Direct</option>
+                                    <option value="supportive">Supportive & Guiding</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="creativity">AI Creativity Level</label>
+                            <div class="range-group">
+                                <input type="range" id="creativity" min="0" max="1" value="0.7" step="0.1">
+                                <div class="range-value" id="creativity-value">0.7</div>
+                            </div>
+                            <div class="help-text">Higher values make responses more creative but less predictable</div>
+                        </div>
+                    </div>
+
+                    <!-- Question Type Configuration (Dynamic based on interview type) -->
+                    <div class="settings-section">
+                        <h3 id="question-config-title">🎲 Question Configuration</h3>
+                        
+                        <div id="question-types-config">
+                            <!-- Will be populated dynamically based on interview type -->
+                        </div>
+                    </div>
+
+                    <!-- Evaluation Preferences -->
+                    <div class="settings-section">
+                        <h3>📝 Evaluation Preferences</h3>
+                        
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="detailed-feedback" checked>
+                                <label for="detailed-feedback">Detailed feedback after each question</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hint-system" checked>
+                                <label for="hint-system">Enable hint system</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="follow-up-questions">
+                                <label for="follow-up-questions">Enable follow-up questions</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="code-review" checked>
+                                <label for="code-review">Code review and optimization suggestions</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="time-pressure">
+                                <label for="time-pressure">Enable time pressure simulation</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="focus-areas">Evaluation Focus Areas</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="focus-technical" value="technical" checked>
+                                    <label for="focus-technical">Technical Skills</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="focus-problem-solving" value="problem-solving" checked>
+                                    <label for="focus-problem-solving">Problem Solving</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="focus-communication" value="communication" checked>
+                                    <label for="focus-communication">Communication</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="focus-system-design" value="system-design">
+                                    <label for="focus-system-design">System Design</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Settings Toggle -->
+                <div class="advanced-toggle">
+                    <button type="button" id="advanced-toggle">Show Advanced Settings</button>
+                </div>
+
+                <div class="advanced-settings" id="advanced-settings">
+                    <div class="settings-section">
+                        <h3>🔧 Advanced Configuration</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="max-tokens">Max Response Tokens</label>
+                                <input type="number" id="max-tokens" value="1000" min="100" max="4000">
+                                <div class="help-text">Maximum length of AI responses</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="timeout">Response Timeout (seconds)</label>
+                                <input type="number" id="timeout" value="30" min="10" max="120">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="custom-prompt">Custom System Prompt (Optional)</label>
+                            <textarea id="custom-prompt" rows="4" placeholder="Add custom instructions for the interviewer..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="excluded-topics">Exclude Topics</label>
+                            <input type="text" id="excluded-topics" placeholder="e.g., machine learning, blockchain">
+                            <div class="help-text">Comma-separated list of topics to avoid</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" id="reset-btn">Reset to Defaults</button>
+                    <button type="button" class="btn btn-success" id="save-btn">Save Settings</button>
+                    <button type="button" class="btn" id="save-and-start-btn">Save & Start Interview</button>
+                </div>
+
+                <div id="status-message" class="status-message" style="display: none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Settings management
+        let currentSettings = {};
+
+        // DOM elements
+        const settingsForm = document.getElementById('settings-form');
+        const statusMessage = document.getElementById('status-message');
+        const advancedToggle = document.getElementById('advanced-toggle');
+        const advancedSettings = document.getElementById('advanced-settings');
+
+        // Range inputs with dynamic values
+        const rangeInputs = [
+            { id: 'duration', displayId: 'duration-value', suffix: 'min' },
+            { id: 'questions-per-topic', displayId: 'questions-per-topic-value', suffix: '' },
+            { id: 'creativity', displayId: 'creativity-value', suffix: '' }
+        ];
+
+        // Initialize settings page
+        function initializeSettings() {
+            loadSettings();
+            setupEventListeners();
+            updateRangeDisplays();
+            
+            // Initialize question types config with default interview type
+            const defaultType = document.querySelector('.preset-btn.active')?.dataset.type || 'technical';
+            updateQuestionTypesConfig(defaultType);
+        }
+
+        function setupEventListeners() {
+            // Preset buttons for interview type
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    updateInterviewTypeSettings(this.dataset.type);
+                });
+            });
+
+            // Range inputs
+            rangeInputs.forEach(range => {
+                const input = document.getElementById(range.id);
+                input.addEventListener('input', function() {
+                    updateRangeDisplay(range.id, range.displayId, range.suffix);
+                });
+            });
+
+            // Advanced settings toggle
+            advancedToggle.addEventListener('click', function() {
+                const isShown = advancedSettings.classList.contains('show');
+                if (isShown) {
+                    advancedSettings.classList.remove('show');
+                    this.textContent = 'Show Advanced Settings';
+                } else {
+                    advancedSettings.classList.add('show');
+                    this.textContent = 'Hide Advanced Settings';
+                }
+            });
+
+            // Action buttons
+            document.getElementById('reset-btn').addEventListener('click', resetToDefaults);
+            document.getElementById('save-btn').addEventListener('click', saveSettings);
+            document.getElementById('save-and-start-btn').addEventListener('click', saveAndStartInterview);
+
+            // Auto-save on form changes
+            settingsForm.addEventListener('change', function() {
+                // Auto-save after 1 second of inactivity
+                clearTimeout(this.autoSaveTimer);
+                this.autoSaveTimer = setTimeout(() => {
+                    saveSettings(false); // Save without showing message
+                }, 1000);
+            });
+        }
+
+        function updateRangeDisplay(inputId, displayId, suffix = '') {
+            const value = document.getElementById(inputId).value;
+            document.getElementById(displayId).textContent = value + (suffix ? ' ' + suffix : '');
+        }
+
+        function updateRangeDisplays() {
+            rangeInputs.forEach(range => {
+                updateRangeDisplay(range.id, range.displayId, range.suffix);
+            });
+        }
+
+        // Question type configurations for different interview types
+        const questionTypeConfigs = {
+            'technical': [
+                { type: 'coding', name: 'Coding Problems', weight: 40, categories: ['algorithms', 'data-structures', 'problem-solving', 'implementation'] },
+                { type: 'technical', name: 'Technical Knowledge', weight: 35, categories: ['frameworks', 'databases', 'best-practices', 'debugging'] },
+                { type: 'system-design', name: 'System Design', weight: 15, categories: ['architecture', 'scalability', 'trade-offs', 'design-patterns'] },
+                { type: 'behavioral', name: 'Behavioral', weight: 10, categories: ['teamwork', 'problem-solving-approach', 'learning'] }
+            ],
+            'behavioral': [
+                { type: 'behavioral', name: 'Leadership', weight: 25, categories: ['leading-teams', 'mentoring', 'decision-making', 'conflict-resolution'] },
+                { type: 'behavioral', name: 'Teamwork', weight: 25, categories: ['collaboration', 'communication', 'cross-functional', 'feedback'] },
+                { type: 'behavioral', name: 'Problem Solving', weight: 25, categories: ['analytical-thinking', 'creativity', 'persistence', 'learning-from-failure'] },
+                { type: 'behavioral', name: 'Adaptability', weight: 25, categories: ['change-management', 'learning', 'flexibility', 'growth-mindset'] }
+            ],
+            'system-design': [
+                { type: 'system-design', name: 'Architecture Design', weight: 40, categories: ['microservices', 'monolith', 'distributed-systems', 'api-design'] },
+                { type: 'system-design', name: 'Scalability', weight: 30, categories: ['load-balancing', 'caching', 'database-scaling', 'performance'] },
+                { type: 'system-design', name: 'Infrastructure', weight: 20, categories: ['cloud-services', 'deployment', 'monitoring', 'security'] },
+                { type: 'technical', name: 'Technical Deep-dive', weight: 10, categories: ['algorithms', 'data-structures', 'trade-offs'] }
+            ],
+            'mixed': [
+                { type: 'coding', name: 'Coding Problems', weight: 25, categories: ['algorithms', 'data-structures', 'implementation'] },
+                { type: 'technical', name: 'Technical Knowledge', weight: 25, categories: ['frameworks', 'databases', 'best-practices'] },
+                { type: 'system-design', name: 'System Design', weight: 25, categories: ['architecture', 'scalability', 'design-patterns'] },
+                { type: 'behavioral', name: 'Behavioral', weight: 25, categories: ['leadership', 'teamwork', 'problem-solving', 'communication'] }
+            ]
+        };
+
+        function updateInterviewTypeSettings(type) {
+            // Update suggested settings based on interview type
+            switch(type) {
+                case 'technical':
+                    document.getElementById('focus-technical').checked = true;
+                    document.getElementById('focus-problem-solving').checked = true;
+                    document.getElementById('code-review').checked = true;
+                    document.getElementById('follow-up-questions').checked = false;
+                    break;
+                case 'behavioral':
+                    document.getElementById('focus-communication').checked = true;
+                    document.getElementById('detailed-feedback').checked = true;
+                    document.getElementById('follow-up-questions').checked = true;
+                    document.getElementById('code-review').checked = false;
+                    document.getElementById('duration').value = 60;
+                    updateRangeDisplay('duration', 'duration-value', 'min');
+                    break;
+                case 'system-design':
+                    document.getElementById('focus-system-design').checked = true;
+                    document.getElementById('follow-up-questions').checked = true;
+                    document.getElementById('duration').value = 60;
+                    updateRangeDisplay('duration', 'duration-value', 'min');
+                    break;
+                case 'mixed':
+                    // Enable all focus areas
+                    document.querySelectorAll('input[id^="focus-"]').forEach(cb => cb.checked = true);
+                    document.getElementById('duration').value = 75;
+                    updateRangeDisplay('duration', 'duration-value', 'min');
+                    break;
+            }
+            
+            // Update question type configuration
+            updateQuestionTypesConfig(type);
+        }
+
+        function updateQuestionTypesConfig(interviewType) {
+            const config = questionTypeConfigs[interviewType] || questionTypeConfigs['technical'];
+            const container = document.getElementById('question-types-config');
+            
+            container.innerHTML = `
+                <div class="form-group">
+                    <label>Question Distribution</label>
+                    <div class="help-text">Adjust the percentage of questions for each type (total should equal 100%)</div>
+                </div>
+                <div id="question-types-list">
+                    ${config.map((item, index) => `
+                        <div class="question-type-item" data-type="${item.type}" data-index="${index}">
+                            <div class="question-type-header">
+                                <div>
+                                    <input type="checkbox" id="enable-${item.type}-${index}" checked>
+                                    <span class="question-type-name">${item.name}</span>
+                                </div>
+                                <div class="percentage-display" id="percentage-${item.type}-${index}">${item.weight}%</div>
+                            </div>
+                            <div class="question-controls">
+                                <div>
+                                    <label for="weight-${item.type}-${index}">Weight %</label>
+                                    <input type="range" id="weight-${item.type}-${index}" min="0" max="100" value="${item.weight}" 
+                                           onchange="updateWeightDisplay('${item.type}', ${index})">
+                                </div>
+                                <div>
+                                    <label for="max-questions-${item.type}-${index}">Max Questions</label>
+                                    <input type="number" id="max-questions-${item.type}-${index}" min="1" max="10" value="3">
+                                </div>
+                                <div>
+                                    <label for="difficulty-${item.type}-${index}">Difficulty Override</label>
+                                    <select id="difficulty-${item.type}-${index}">
+                                        <option value="">Use Global</option>
+                                        <option value="easy">Easy</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="hard">Hard</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="category-pills">
+                                ${item.categories.map(cat => `
+                                    <span class="category-pill selected" data-category="${cat}" 
+                                          onclick="toggleCategory(this)">${cat.replace('-', ' ')}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div style="margin-top: 15px; text-align: center; font-size: 14px; color: #666;">
+                    <span id="total-percentage">Total: ${config.reduce((sum, item) => sum + item.weight, 0)}%</span>
+                </div>
+            `;
+            
+            // Update event listeners for weight changes
+            config.forEach((item, index) => {
+                const weightSlider = document.getElementById(`weight-${item.type}-${index}`);
+                weightSlider.addEventListener('input', () => updateWeightDisplay(item.type, index));
+            });
+        }
+
+        function updateWeightDisplay(type, index) {
+            const weightSlider = document.getElementById(`weight-${type}-${index}`);
+            const percentageDisplay = document.getElementById(`percentage-${type}-${index}`);
+            const value = weightSlider.value;
+            
+            percentageDisplay.textContent = `${value}%`;
+            
+            // Update total percentage
+            updateTotalPercentage();
+        }
+
+        function updateTotalPercentage() {
+            const allWeightSliders = document.querySelectorAll('input[id^="weight-"]');
+            let total = 0;
+            allWeightSliders.forEach(slider => {
+                total += parseInt(slider.value);
+            });
+            
+            const totalDisplay = document.getElementById('total-percentage');
+            totalDisplay.textContent = `Total: ${total}%`;
+            totalDisplay.style.color = total === 100 ? '#28a745' : total > 100 ? '#dc3545' : '#ffc107';
+        }
+
+        function toggleCategory(pill) {
+            pill.classList.toggle('selected');
+        }
+
+        function gatherSettings() {
+            const settings = {
+                // Interview type
+                interviewType: document.querySelector('.preset-btn.active').dataset.type,
+                positionType: document.getElementById('position-type').value,
+                technologyFocus: Array.from(document.querySelectorAll('input[id^="tech-"]:checked')).map(cb => cb.value),
+                
+                // Difficulty & Duration
+                experienceLevel: document.getElementById('experience-level').value,
+                difficultyLevel: document.getElementById('difficulty-level').value,
+                duration: parseInt(document.getElementById('duration').value),
+                questionsPerTopic: parseInt(document.getElementById('questions-per-topic').value),
+                
+                // AI Model
+                aiModel: document.getElementById('ai-model').value,
+                interviewerStyle: document.getElementById('interviewer-style').value,
+                creativity: parseFloat(document.getElementById('creativity').value),
+                
+                // Evaluation preferences
+                detailedFeedback: document.getElementById('detailed-feedback').checked,
+                hintSystem: document.getElementById('hint-system').checked,
+                followUpQuestions: document.getElementById('follow-up-questions').checked,
+                codeReview: document.getElementById('code-review').checked,
+                timePressure: document.getElementById('time-pressure').checked,
+                focusAreas: Array.from(document.querySelectorAll('input[id^="focus-"]:checked')).map(cb => cb.value),
+                
+                // Question type configurations
+                questionTypes: gatherQuestionTypeConfigs(),
+                
+                // Advanced settings
+                maxTokens: parseInt(document.getElementById('max-tokens').value),
+                timeout: parseInt(document.getElementById('timeout').value),
+                customPrompt: document.getElementById('custom-prompt').value.trim(),
+                excludedTopics: document.getElementById('excluded-topics').value.split(',').map(t => t.trim()).filter(t => t)
+            };
+            
+            return settings;
+        }
+
+        function gatherQuestionTypeConfigs() {
+            const questionTypes = [];
+            const questionTypeItems = document.querySelectorAll('.question-type-item');
+            
+            questionTypeItems.forEach(item => {
+                const type = item.dataset.type;
+                const index = item.dataset.index;
+                const enabled = document.getElementById(`enable-${type}-${index}`)?.checked || false;
+                
+                if (enabled) {
+                    const weight = parseInt(document.getElementById(`weight-${type}-${index}`)?.value || 25);
+                    const maxQuestions = parseInt(document.getElementById(`max-questions-${type}-${index}`)?.value || 3);
+                    const difficultyOverride = document.getElementById(`difficulty-${type}-${index}`)?.value || null;
+                    
+                    // Get selected categories
+                    const categoryPills = item.querySelectorAll('.category-pill.selected');
+                    const categories = Array.from(categoryPills).map(pill => pill.dataset.category);
+                    
+                    questionTypes.push({
+                        questionType: type,
+                        weightPercentage: weight,
+                        enabled: enabled,
+                        difficultyOverride: difficultyOverride || undefined,
+                        maxQuestions: maxQuestions,
+                        categories: categories
+                    });
+                }
+            });
+            
+            return questionTypes;
+        }
+
+        function applySettings(settings) {
+            // Interview type
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.type === settings.interviewType);
+            });
+            document.getElementById('position-type').value = settings.positionType || 'software-engineer';
+            
+            // Technology focus
+            document.querySelectorAll('input[id^="tech-"]').forEach(cb => {
+                cb.checked = settings.technologyFocus?.includes(cb.value) || false;
+            });
+            
+            // Difficulty & Duration
+            document.getElementById('experience-level').value = settings.experienceLevel || 'mid';
+            document.getElementById('difficulty-level').value = settings.difficultyLevel || 'medium';
+            document.getElementById('duration').value = settings.duration || 45;
+            document.getElementById('questions-per-topic').value = settings.questionsPerTopic || 2;
+            
+            // AI Model
+            document.getElementById('ai-model').value = settings.aiModel || 'gpt-4o-mini';
+            document.getElementById('interviewer-style').value = settings.interviewerStyle || 'friendly';
+            document.getElementById('creativity').value = settings.creativity || 0.7;
+            
+            // Evaluation preferences
+            document.getElementById('detailed-feedback').checked = settings.detailedFeedback !== false;
+            document.getElementById('hint-system').checked = settings.hintSystem !== false;
+            document.getElementById('follow-up-questions').checked = settings.followUpQuestions || false;
+            document.getElementById('code-review').checked = settings.codeReview !== false;
+            document.getElementById('time-pressure').checked = settings.timePressure || false;
+            
+            // Focus areas
+            document.querySelectorAll('input[id^="focus-"]').forEach(cb => {
+                cb.checked = settings.focusAreas?.includes(cb.value) || false;
+            });
+            
+            // Advanced settings
+            document.getElementById('max-tokens').value = settings.maxTokens || 1000;
+            document.getElementById('timeout').value = settings.timeout || 30;
+            document.getElementById('custom-prompt').value = settings.customPrompt || '';
+            document.getElementById('excluded-topics').value = settings.excludedTopics?.join(', ') || '';
+            
+            updateRangeDisplays();
+        }
+
+        function loadSettings() {
+            try {
+                const saved = localStorage.getItem('interviewSettings');
+                if (saved) {
+                    currentSettings = JSON.parse(saved);
+                    applySettings(currentSettings);
+                } else {
+                    // Apply defaults
+                    currentSettings = gatherSettings();
+                }
+            } catch (error) {
+                console.error('Error loading settings:', error);
+                showStatus('Error loading saved settings', 'error');
+            }
+        }
+
+        async function saveSettings(showMessage = true) {
+            try {
+                currentSettings = gatherSettings();
+                localStorage.setItem('interviewSettings', JSON.stringify(currentSettings));
+                
+                // Also save to server if available
+                try {
+                    await fetch('/api/settings/save', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(currentSettings)
+                    });
+                } catch (serverError) {
+                    console.warn('Could not save to server, using local storage only');
+                }
+                
+                if (showMessage) {
+                    showStatus('Settings saved successfully!', 'success');
+                }
+            } catch (error) {
+                console.error('Error saving settings:', error);
+                showStatus('Error saving settings', 'error');
+            }
+        }
+
+        function resetToDefaults() {
+            if (confirm('Are you sure you want to reset all settings to defaults?')) {
+                localStorage.removeItem('interviewSettings');
+                currentSettings = {};
+                applySettings({});
+                showStatus('Settings reset to defaults', 'success');
+            }
+        }
+
+        async function saveAndStartInterview() {
+            await saveSettings(false);
+            window.location.href = `/?settings=applied`;
+        }
+
+        function showStatus(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message status-${type}`;
+            statusMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initializeSettings);
+
+        // Export settings for use by other pages
+        window.getInterviewSettings = function() {
+            return currentSettings || gatherSettings();
+        };
+    </script>
+</body>
+</html>

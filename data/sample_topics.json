@@ -1,0 +1,34 @@
+{
+  "technical_topics": [
+    {
+      "name": "System Design",
+      "description": "Scalable architecture design",
+      "difficulty": "high",
+      "time_allocation": 15
+    },
+    {
+      "name": "Python Programming",
+      "description": "Core Python concepts and best practices",
+      "difficulty": "medium", 
+      "time_allocation": 10
+    },
+    {
+      "name": "Database Design",
+      "description": "SQL, NoSQL, optimization",
+      "difficulty": "medium",
+      "time_allocation": 8
+    },
+    {
+      "name": "AWS/Cloud",
+      "description": "Cloud services and deployment",
+      "difficulty": "medium",
+      "time_allocation": 7
+    },
+    {
+      "name": "Behavioral",
+      "description": "Leadership and collaboration",
+      "difficulty": "low",
+      "time_allocation": 10
+    }
+  ]
+}

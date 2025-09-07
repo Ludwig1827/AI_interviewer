@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Test - AI Mock Interview Coach</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .record-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #e53e3e, #fc8181);
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px auto;
+            display: block;
+        }
+        .record-btn.recording {
+            background: linear-gradient(135deg, #e53e3e, #e53e3e);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+            50% { box-shadow: 0 0 0 8px rgba(229, 62, 62, 0.3); }
+        }
+        .status {
+            text-align: center;
+            margin: 20px 0;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .status.recording {
+            background: rgba(229, 62, 62, 0.1);
+            color: #e53e3e;
+        }
+        .status.completed {
+            background: rgba(56, 161, 105, 0.1);
+            color: #38a169;
+        }
+        .play-controls {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .play-controls.active {
+            display: flex;
+        }
+        .play-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+        }
+        .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        .info {
+            background: #e8f4fd;
+            border: 1px solid #bee5eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 20px 0;
+        }
+        .debug {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎤 Audio Recording Test</h1>
+    
+    <div class="info">
+        <strong>Test Instructions:</strong>
+        <ol>
+            <li>Click the red record button to start recording</li>
+            <li>Speak into your microphone</li>
+            <li>Click the stop button to finish recording</li>
+            <li>Use playback controls to review your recording</li>
+            <li>Check the debug log for any issues</li>
+        </ol>
+    </div>
+
+    <div class="test-card">
+        <h2>Audio Recording</h2>
+        <button class="record-btn" id="recordBtn" onclick="toggleRecording()">🎤</button>
+        <div class="status" id="status">Click record to start</div>
+        <div>Timer: <span id="timer">00:00</span></div>
+    </div>
+
+    <div class="test-card">
+        <h2>Audio Playback</h2>
+        <div class="play-controls" id="playControls">
+            <button class="play-btn" id="playBtn" onclick="togglePlayback()">▶️</button>
+            <div class="progress-bar" id="progressBar" onclick="seekAudio(event)">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span id="duration">00:00</span>
+        </div>
+        <div id="audioInfo">No recording yet</div>
+    </div>
+
+    <div class="test-card">
+        <h2>Debug Log</h2>
+        <div class="debug" id="debugLog">Ready to start testing...</div>
+    </div>
+
+    <script>
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let audioBlob = null;
+        let audioUrl = null;
+        let currentAudio = null;
+        let recordingStartTime = null;
+        let recordingTimer = null;
+
+        function log(message) {
+            const debugLog = document.getElementById('debugLog');
+            const timestamp = new Date().toLocaleTimeString();
+            debugLog.textContent += `[${timestamp}] ${message}\n`;
+            debugLog.scrollTop = debugLog.scrollHeight;
+            console.log(message);
+        }
+
+        async function toggleRecording() {
+            if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+                await startRecording();
+            } else if (mediaRecorder.state === 'recording') {
+                stopRecording();
+            }
+        }
+
+        async function startRecording() {
+            try {
+                log('Requesting microphone access...');
+                
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        sampleRate: 44100
+                    }
+                });
+
+                log('Microphone access granted');
+                log(`Available formats: ${MediaRecorder.isTypeSupported('audio/webm') ? 'WebM' : ''} ${MediaRecorder.isTypeSupported('audio/mp4') ? 'MP4' : ''}`);
+
+                mediaRecorder = new MediaRecorder(stream, {
+                    mimeType: MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4'
+                });
+
+                log(`Using format: ${mediaRecorder.mimeType}`);
+
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        audioChunks.push(event.data);
+                        log(`Audio chunk received: ${event.data.size} bytes`);
+                    }
+                };
+
+                mediaRecorder.onstop = () => {
+                    audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType });
+                    audioUrl = URL.createObjectURL(audioBlob);
+                    log(`Recording completed: ${audioBlob.size} bytes, ${audioBlob.type}`);
+                    setupPlayback();
+                    updateUI(false);
+                };
+
+                mediaRecorder.onerror = (error) => {
+                    log(`MediaRecorder error: ${error.error}`);
+                };
+
+                mediaRecorder.start(100);
+                recordingStartTime = Date.now();
+                updateUI(true);
+                startTimer();
+                
+                log('Recording started');
+
+            } catch (error) {
+                log(`Error starting recording: ${error.message}`);
+                alert('Could not access microphone: ' + error.message);
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                stopTimer();
+                log('Recording stopped');
+            }
+        }
+
+        function updateUI(isRecording) {
+            const recordBtn = document.getElementById('recordBtn');
+            const status = document.getElementById('status');
+
+            if (isRecording) {
+                recordBtn.textContent = '⏹️';
+                recordBtn.classList.add('recording');
+                status.textContent = 'Recording in progress...';
+                status.className = 'status recording';
+            } else {
+                recordBtn.textContent = '🎤';
+                recordBtn.classList.remove('recording');
+                status.textContent = 'Recording completed';
+                status.className = 'status completed';
+            }
+        }
+
+        function startTimer() {
+            recordingTimer = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - recordingStartTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                document.getElementById('timer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (recordingTimer) {
+                clearInterval(recordingTimer);
+                recordingTimer = null;
+            }
+        }
+
+        function setupPlayback() {
+            const playControls = document.getElementById('playControls');
+            playControls.classList.add('active');
+            
+            currentAudio = new Audio(audioUrl);
+            
+            currentAudio.addEventListener('loadedmetadata', () => {
+                const duration = formatTime(currentAudio.duration);
+                document.getElementById('duration').textContent = duration;
+                document.getElementById('audioInfo').textContent = 
+                    `Duration: ${duration}, Size: ${Math.round(audioBlob.size / 1024)} KB, Type: ${audioBlob.type}`;
+                log(`Audio loaded: ${duration}, ${Math.round(audioBlob.size / 1024)} KB`);
+            });
+            
+            currentAudio.addEventListener('timeupdate', () => {
+                const progress = (currentAudio.currentTime / currentAudio.duration) * 100;
+                document.getElementById('progressFill').style.width = `${progress}%`;
+                document.getElementById('duration').textContent = 
+                    `${formatTime(currentAudio.currentTime)} / ${formatTime(currentAudio.duration)}`;
+            });
+            
+            currentAudio.addEventListener('ended', () => {
+                document.getElementById('playBtn').textContent = '▶️';
+            });
+
+            currentAudio.addEventListener('error', (error) => {
+                log(`Audio playback error: ${error.message || 'Unknown error'}`);
+            });
+        }
+
+        function togglePlayback() {
+            if (!currentAudio) return;
+            
+            const playBtn = document.getElementById('playBtn');
+            
+            if (currentAudio.paused) {
+                currentAudio.play();
+                playBtn.textContent = '⏸️';
+                log('Playback started');
+            } else {
+                currentAudio.pause();
+                playBtn.textContent = '▶️';
+                log('Playback paused');
+            }
+        }
+
+        function seekAudio(event) {
+            if (!currentAudio) return;
+            
+            const progressBar = event.currentTarget;
+            const rect = progressBar.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            const percentage = clickX / rect.width;
+            
+            currentAudio.currentTime = percentage * currentAudio.duration;
+            log(`Seek to: ${formatTime(currentAudio.currentTime)}`);
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return '00:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Test base64 conversion
+        function testBase64Conversion() {
+            if (!audioBlob) {
+                log('No audio recording to test');
+                return;
+            }
+
+            log('Testing base64 conversion...');
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const result = event.target.result;
+                const base64Audio = result.split(',')[1];
+                log(`Base64 conversion successful: ${base64Audio.length} characters`);
+                log(`First 50 chars: ${base64Audio.substring(0, 50)}...`);
+            };
+            reader.onerror = function(error) {
+                log(`Base64 conversion error: ${error}`);
+            };
+            reader.readAsDataURL(audioBlob);
+        }
+
+        // Auto-test base64 conversion when audio is ready
+        function setupPlayback() {
+            const playControls = document.getElementById('playControls');
+            playControls.classList.add('active');
+            
+            currentAudio = new Audio(audioUrl);
+            
+            currentAudio.addEventListener('loadedmetadata', () => {
+                const duration = formatTime(currentAudio.duration);
+                document.getElementById('duration').textContent = duration;
+                document.getElementById('audioInfo').innerHTML = 
+                    `Duration: ${duration}, Size: ${Math.round(audioBlob.size / 1024)} KB, Type: ${audioBlob.type}<br>
+                    <button onclick="testBase64Conversion()" style="margin-top: 8px;">Test Base64 Conversion</button>`;
+                log(`Audio loaded: ${duration}, ${Math.round(audioBlob.size / 1024)} KB`);
+                
+                // Auto-test base64 conversion
+                testBase64Conversion();
+            });
+            
+            currentAudio.addEventListener('timeupdate', () => {
+                const progress = (currentAudio.currentTime / currentAudio.duration) * 100;
+                document.getElementById('progressFill').style.width = `${progress}%`;
+                document.getElementById('duration').textContent = 
+                    `${formatTime(currentAudio.currentTime)} / ${formatTime(currentAudio.duration)}`;
+            });
+            
+            currentAudio.addEventListener('ended', () => {
+                document.getElementById('playBtn').textContent = '▶️';
+            });
+
+            currentAudio.addEventListener('error', (error) => {
+                log(`Audio playback error: ${error.message || 'Unknown error'}`);
+            });
+        }
+
+        // Initialize
+        log('Audio test page loaded');
+        log(`Browser: ${navigator.userAgent}`);
+        log(`MediaRecorder support: ${!!window.MediaRecorder}`);
+        log(`getUserMedia support: ${!!navigator.mediaDevices?.getUserMedia}`);
+    </script>
+</body>
+</html>

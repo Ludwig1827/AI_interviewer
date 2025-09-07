@@ -1,0 +1,25 @@
+Senior Backend Engineer
+Company: TechCo
+
+Requirements:
+- 5+ years Python experience
+- Strong system design skills
+- Experience with distributed systems
+- AWS/Cloud experience
+- Leadership experience preferred
+- Experience with microservices architecture
+- Database design and optimization
+- API design and development
+
+Responsibilities:
+- Design scalable backend services
+- Lead technical initiatives
+- Mentor junior engineers
+- Collaborate with product and frontend teams
+- Participate in architecture decisions
+- Code reviews and technical documentation
+
+Nice to have:
+- Experience with Kubernetes
+- Machine Learning knowledge
+- Previous startup experience
